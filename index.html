@@ -250,6 +250,12 @@ function drawMonthlyChart(){
   ctx.textAlign="left";ctx.fillText("Income",pad.l,12);ctx.fillText("Expenses",pad.l+65,12)
 }
 
+function updateAll(){
+  updateDashboard();
+  refreshFilterCategories();
+  updateReportSummary();
+}
+
 function updateReportSummary(){const inc=totals(expenses,"income"),exp=totals(expenses,"expense"),bal=inc-exp,avg=expenses.length?(inc+exp)/expenses.length:0;document.getElementById("reportSummary").innerHTML=`<div class="cards" style="margin:0"><div class="card"><div class="stat-label">Total income</div><div class="stat-value income">${money(inc)}</div></div><div class="card"><div class="stat-label">Total expenses</div><div class="stat-value expense">${money(exp)}</div></div><div class="card"><div class="stat-label">Net balance</div><div class="stat-value ${bal>=0?"balance-positive":"balance-negative"}">${bal>=0?"+":"−"}${money(Math.abs(bal))}</div></div><div class="card"><div class="stat-label">Transactions</div><div class="stat-value">${expenses.length}</div></div></div><p style="margin-top:14px">Average transaction: <strong>${money(avg)}</strong></p>`}
 
 function downloadCategoryPDF(){
